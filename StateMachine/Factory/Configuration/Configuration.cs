@@ -1,0 +1,38 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using StateMachines.Factory.Configuration.Templates;
+
+namespace StateMachines.Factory.Configuration
+{
+    internal class Configuration<InputType>
+    {
+        private readonly IDictionary<string, IList<ITransitionTemplate<InputType>>> configuration;
+
+        public Configuration(IDictionary<string, IList<ITransitionTemplate<InputType>>> configuration, string startingState)
+        {
+            this.configuration = configuration;
+            StartingState = startingState;
+        }
+
+        public IEnumerable<string> States => configuration.Keys;
+        public string StartingState { get; }
+
+        internal IEnumerable<ITransitionTemplate<InputType>> GetTemplates(string name)
+        {
+            return configuration.Where(kvp => kvp.Key == name).SelectMany(kvp => kvp.Value);
+        }
+
+        internal IEnumerable<IStateToStateTransition> GetStateTransitions(string name)
+        {
+            return configuration.Where(kvp => kvp.Key == name)
+                                .SelectMany(kvp => kvp.Value)
+                                .Select(t => t as IStateToStateTransition)
+                                .Where(t => t != null);
+        }
+
+        internal bool HasState(string name)
+        {
+            return configuration.ContainsKey(name);
+        }
+    }
+}

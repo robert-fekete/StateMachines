@@ -1,0 +1,8 @@
+﻿/.vs/
+/packages
+/StateMachine/bin/
+/StateMachine/obj/
+/StateMachineIntegrationTests/bin/
+/StateMachineIntegrationTests/obj/
+/TestResults/
+/.vs/StateMachines/

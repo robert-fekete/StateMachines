@@ -1,0 +1,39 @@
+﻿using System.Collections.Generic;
+
+namespace StateMachines
+{
+    internal class StateMachine<InputType> : IStateMachine<InputType>, ITransitionHandler<InputType>
+    {
+        private readonly State<InputType> startingState;
+        private readonly Stack<State<InputType>> states = new Stack<State<InputType>>();
+
+        public StateMachine(State<InputType> startingState)
+        {
+            this.startingState = startingState;
+            states.Push(startingState);
+        }
+
+        private State<InputType> CurrentState => states.Peek();
+
+        public void Feed(InputType input)
+        {
+            CurrentState.Process(input);
+        }
+
+        void ITransitionHandler<InputType>.PopState()
+        {
+            states.Pop();
+        }
+
+        void ITransitionHandler<InputType>.PushState(State<InputType> state)
+        {
+            states.Push(state);
+        }
+
+        void ITransitionHandler<InputType>.ChangeState(State<InputType> state)
+        {
+            states.Pop();
+            states.Push(state);
+        }
+    }
+}

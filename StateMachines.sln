@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.27703.2000
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StateMachine", "StateMachine\StateMachine.csproj", "{41AF84DC-924F-4AC9-A7BE-C33FCF5FAF1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StateMachineIntegrationTests", "StateMachineIntegrationTests\StateMachineIntegrationTests.csproj", "{BCFA24DE-AE9F-48B9-AC0A-D0F64C9A1891}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{41AF84DC-924F-4AC9-A7BE-C33FCF5FAF1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41AF84DC-924F-4AC9-A7BE-C33FCF5FAF1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41AF84DC-924F-4AC9-A7BE-C33FCF5FAF1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41AF84DC-924F-4AC9-A7BE-C33FCF5FAF1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCFA24DE-AE9F-48B9-AC0A-D0F64C9A1891}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCFA24DE-AE9F-48B9-AC0A-D0F64C9A1891}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCFA24DE-AE9F-48B9-AC0A-D0F64C9A1891}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCFA24DE-AE9F-48B9-AC0A-D0F64C9A1891}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {79506A24-1A6B-48FB-B126-49733958B92B}
+	EndGlobalSection
+EndGlobal
