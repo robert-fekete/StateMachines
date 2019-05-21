@@ -8,8 +8,8 @@ namespace StateMachines
     public class StateMachineBuilder<InputType>
     {
         private readonly ConfigurationBuilder<InputType> configBuilder = new ConfigurationBuilder<InputType>();
-        private string startingState;
-        private string currentState;
+        private string startingState = string.Empty;
+        private string currentState = string.Empty;
         
         public static StateMachineBuilder<InputType> Create()
         {

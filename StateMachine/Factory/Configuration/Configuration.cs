@@ -26,8 +26,8 @@ namespace StateMachines.Factory.Configuration
         {
             return configuration.Where(kvp => kvp.Key == name)
                                 .SelectMany(kvp => kvp.Value)
-                                .Select(t => t as IStateToStateTransition)
-                                .Where(t => t != null);
+                                .Where(t => t is IStateToStateTransition)
+                                .Cast<IStateToStateTransition>();
         }
 
         internal bool HasState(string name)
