@@ -2,7 +2,7 @@
 /packages
 /StateMachine/bin/
 /StateMachine/obj/
-/StateMachineIntegrationTests/bin/
-/StateMachineIntegrationTests/obj/
+/StateMachineTests/bin/
+/StateMachineTests/obj/
 /TestResults/
 /.vs/StateMachines/
