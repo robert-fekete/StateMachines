@@ -19,13 +19,13 @@ namespace StateMachineIntegrationTests
         {
             var actual = new List<string>();
             var stateMachine = StateMachineBuilder<int>.Create()
-                                    .AddState("1")
-                                        .AddSelfLoopTransition(i => i <= 1, i => actual.Add("11"))
-                                        .AddChangeStateTransition("2", i => i > 1, i => actual.Add("12"))
-                                    .AddState("2")
-                                        .AddChangeStateTransition("1", i => i < 2, i => actual.Add("21"))
-                                        .AddSelfLoopTransition(i => i == 2, i => actual.Add("22"))
-                                        .AddChangeStateTransition("3", i => i > 2, i => actual.Add("23"))
+                                    .AddState("1", state =>
+                                        state.AddSelfLoopTransition(i => i <= 1, i => actual.Add("11"))
+                                             .AddChangeStateTransition("2", i => i > 1, i => actual.Add("12")))
+                                    .AddState("2", state =>
+                                        state.AddChangeStateTransition("1", i => i < 2, i => actual.Add("21"))
+                                             .AddSelfLoopTransition(i => i == 2, i => actual.Add("22"))
+                                             .AddChangeStateTransition("3", i => i > 2, i => actual.Add("23")))
                                     .AddState("3")
                                     .SetStartingState("1")
                                     .Build();
@@ -48,18 +48,18 @@ namespace StateMachineIntegrationTests
         {
             var actual = new List<string>();
             var stateMachine = StateMachineBuilder<int>.Create()
-                                    .AddState("1")
-                                        .AddChangeStateTransition("3", i => i == 3, i => actual.Add("13"))
-                                        .AddSelfLoopTransition(i => i == 1, i => actual.Add("11"))
-                                        .AddChangeStateTransition("2", i => i == 2, i => actual.Add("12"))
-                                    .AddState("2")
-                                        .AddChangeStateTransition("1", i => i < 2, i => actual.Add("21"))
-                                        .AddSelfLoopTransition(i => i == 2, i => actual.Add("22"))
-                                        .AddChangeStateTransition("3", i => i > 2, i => actual.Add("23"))
-                                    .AddState("3")
-                                        .AddChangeStateTransition("2", i => i == 2, i => actual.Add("32"))
-                                        .AddSelfLoopTransition(i => i == 3, i => actual.Add("33"))
-                                        .AddChangeStateTransition("1", i => i == 1, i => actual.Add("31"))
+                                    .AddState("1", state => 
+                                        state.AddChangeStateTransition("3", i => i == 3, i => actual.Add("13"))
+                                             .AddSelfLoopTransition(i => i == 1, i => actual.Add("11"))
+                                             .AddChangeStateTransition("2", i => i == 2, i => actual.Add("12")))
+                                    .AddState("2", state =>
+                                        state.AddChangeStateTransition("1", i => i < 2, i => actual.Add("21"))
+                                             .AddSelfLoopTransition(i => i == 2, i => actual.Add("22"))
+                                             .AddChangeStateTransition("3", i => i > 2, i => actual.Add("23")))
+                                    .AddState("3", state =>
+                                        state.AddChangeStateTransition("2", i => i == 2, i => actual.Add("32"))
+                                             .AddSelfLoopTransition(i => i == 3, i => actual.Add("33"))
+                                             .AddChangeStateTransition("1", i => i == 1, i => actual.Add("31")))
                                     .SetStartingState("1")
                                     .Build();
 
@@ -81,21 +81,21 @@ namespace StateMachineIntegrationTests
         {
             var actual = new List<string>();
             var stateMachine = StateMachineBuilder<char>.Create()
-                                    .AddState("A")
-                                        .AddPushStateTransition("B", c => c == '(', c => {  })
-                                        .AddSelfLoopTransition(c => c == 'p', c => actual.Add("A"))
-                                        .AddPopStateTransition(c => c == ')', c => { })
-                                    .AddState("B")
-                                        .AddPushStateTransition("C", c => c == '(', c => {  })
-                                        .AddSelfLoopTransition(c => c == 'p', c => actual.Add("B"))
-                                        .AddPopStateTransition(c => c == ')', c => { })
-                                    .AddState("C")
-                                        .AddPushStateTransition("D", c => c == '(', c => {  })
-                                        .AddSelfLoopTransition(c => c == 'p', c => actual.Add("C"))
-                                        .AddPopStateTransition(c => c == ')', c => { })
-                                    .AddState("D")
-                                        .AddPopStateTransition(c => c == ')', c => { })
-                                        .AddSelfLoopTransition(c => c == 'p', c => actual.Add("D"))
+                                    .AddState("A", state =>
+                                        state.AddPushStateTransition("B", c => c == '(', c => {  })
+                                             .AddSelfLoopTransition(c => c == 'p', c => actual.Add("A"))
+                                             .AddPopStateTransition(c => c == ')', c => { }))
+                                    .AddState("B", state =>
+                                        state.AddPushStateTransition("C", c => c == '(', c => {  })
+                                             .AddSelfLoopTransition(c => c == 'p', c => actual.Add("B"))
+                                             .AddPopStateTransition(c => c == ')', c => { }))
+                                    .AddState("C", state =>
+                                        state.AddPushStateTransition("D", c => c == '(', c => {  })
+                                             .AddSelfLoopTransition(c => c == 'p', c => actual.Add("C"))
+                                             .AddPopStateTransition(c => c == ')', c => { }))
+                                    .AddState("D", state =>
+                                        state.AddPopStateTransition(c => c == ')', c => { })
+                                             .AddSelfLoopTransition(c => c == 'p', c => actual.Add("D")))
                                     .SetStartingState("A")
                                     .Build();
 

@@ -14,8 +14,7 @@ namespace StateMachineIntegrationTests
         public void TestNotDefiningStartingState()
         {
             var statemachine = StateMachineBuilder<char>.Create()
-                                .AddState("A")
-                                    .AddChangeStateTransition("B", c => c == '1', c => { })
+                                .AddState("A", state => state.AddChangeStateTransition("B", c => c == '1', c => { }))
                                 .AddState("B")
                                 .Build();
         }
@@ -25,8 +24,7 @@ namespace StateMachineIntegrationTests
         public void TestStartingStateDoesntExist()
         {
             var statemachine = StateMachineBuilder<char>.Create()
-                                .AddState("A")
-                                    .AddChangeStateTransition("B", c => c == '1', c => { })
+                                .AddState("A", state => state.AddChangeStateTransition("B", c => c == '1', c => { }))
                                 .AddState("B")
                                 .SetStartingState("C")
                                 .Build();
@@ -37,8 +35,7 @@ namespace StateMachineIntegrationTests
         public void TestTargetStateDoesntExist()
         {
             var statemachine = StateMachineBuilder<char>.Create()
-                                .AddState("A")
-                                    .AddChangeStateTransition("B", c => c == '1', c => { })
+                                .AddState("A", state => state.AddChangeStateTransition("B", c => c == '1', c => { }))
                                 .SetStartingState("A")
                                 .Build();
         }
@@ -48,16 +45,11 @@ namespace StateMachineIntegrationTests
         public void TestSomeStatesAreUnreachableThroughTransitions()
         {
             var statemachine = StateMachineBuilder<char>.Create()
-                                .AddState("A")
-                                    .AddChangeStateTransition("B", c => c == '1', c => { })
-                                .AddState("B")
-                                    .AddChangeStateTransition("C", c => c == '1', c => { })
-                                .AddState("C")
-                                    .AddChangeStateTransition("A", c => c == '1', c => { })
-                                .AddState("D")
-                                    .AddChangeStateTransition("E", c => c == '1', c => { })
-                                .AddState("E")
-                                    .AddChangeStateTransition("D", c => c == '1', c => { })
+                                .AddState("A", state => state.AddChangeStateTransition("B", c => c == '1', c => { }))
+                                .AddState("B", state => state.AddChangeStateTransition("C", c => c == '1', c => { }))
+                                .AddState("C", state => state.AddChangeStateTransition("A", c => c == '1', c => { }))
+                                .AddState("D", state => state.AddChangeStateTransition("E", c => c == '1', c => { }))
+                                .AddState("E", state => state.AddChangeStateTransition("D", c => c == '1', c => { }))
                                 .SetStartingState("A")
                                 .Build();
         }
@@ -67,8 +59,7 @@ namespace StateMachineIntegrationTests
         public void TestNoTransitionIsDefinedForInput()
         {
             var statemachine = StateMachineBuilder<char>.Create()
-                                .AddState("A")
-                                    .AddChangeStateTransition("B", c => c == '1', c => { })
+                                .AddState("A", state => state.AddChangeStateTransition("B", c => c == '1', c => { }))
                                 .AddState("B")
                                 .SetStartingState("A")
                                 .Build();

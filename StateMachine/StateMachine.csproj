@@ -4,6 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <NullableContextOptions>enable</NullableContextOptions>
     <LangVersion>8.0</LangVersion>
+    <RootNamespace>StateMachines</RootNamespace>
   </PropertyGroup>
 
 </Project>
