@@ -1,9 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <NullableContextOptions>enable</NullableContextOptions>
-    <LangVersion>8.0</LangVersion>
     <RootNamespace>StateMachines</RootNamespace>
   </PropertyGroup>
 
