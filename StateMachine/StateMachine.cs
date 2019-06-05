@@ -20,6 +20,11 @@ namespace StateMachines
             CurrentState.Process(input);
         }
 
+        public bool VerifyEndState(string name)
+        {
+            return states.Count == 1 && CurrentState.Name == name;
+        }
+
         void ITransitionHandler<InputType>.PopState()
         {
             states.Pop();

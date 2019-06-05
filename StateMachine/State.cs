@@ -5,16 +5,17 @@ using System.Linq;
 
 namespace StateMachines
 {
-    [DebuggerDisplay("State: {name}")]
+    [DebuggerDisplay("State: {Name}")]
     internal class State<InputType>
     {
         private readonly IList<Transition<InputType>> transitions = new List<Transition<InputType>>();
-        private readonly string name;
         private Action<InputType> undefinedInputHandler;
+
+        public string Name { get; }
 
         public State(string name, Action<InputType> undefinedInputHandler)
         {
-            this.name = name;
+            Name = name;
             this.undefinedInputHandler = undefinedInputHandler;
         }
 
