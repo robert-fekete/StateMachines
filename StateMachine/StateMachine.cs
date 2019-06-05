@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace StateMachines
 {
@@ -17,7 +18,13 @@ namespace StateMachines
 
         public void Feed(InputType input)
         {
+            var fromState = CurrentState.Name;
+
             CurrentState.Process(input);
+
+            var toState = CurrentState.Name;
+
+            Debug.WriteLine($"Moving from '{fromState}' to '{toState}' on input '{input}'");
         }
 
         public bool VerifyEndState(string name)
