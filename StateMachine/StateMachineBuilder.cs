@@ -1,14 +1,12 @@
-﻿using System;
-using StateMachines.Factory;
+﻿using StateMachines.Factory;
 using StateMachines.Factory.Configuration;
-using StateMachines.Factory.Configuration.Templates;
+using System;
 
 namespace StateMachines
 {
     public class StateMachineBuilder<InputType>
     {
         private readonly ConfigurationBuilder<InputType> configBuilder = new ConfigurationBuilder<InputType>();
-        private string startingState = string.Empty;
         
         public static StateMachineBuilder<InputType> Create()
         {
@@ -34,14 +32,21 @@ namespace StateMachines
 
         public StateMachineBuilder<InputType> SetStartingState(string name)
         {
-            startingState = name;
+            configBuilder.SetStartingState(name);
+
+            return this;
+        }
+
+        public StateMachineBuilder<InputType> SetErrorHandler(Action<InputType> errorHandler)
+        {
+            configBuilder.SetErrorHandler(errorHandler);
 
             return this;
         }
 
         public IStateMachine<InputType> Build()
         {
-            var configuration = configBuilder.Build(startingState);
+            var configuration = configBuilder.Build();
             var factory = new StateMachineFactory<InputType>(configuration);
 
             return factory.Create();

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using StateMachines.Factory.Configuration;
 
 namespace StateMachines.Factory
@@ -17,7 +18,7 @@ namespace StateMachines.Factory
             var stateObjects = new Dictionary<string, State<InputType>>();
             foreach (var name in configuration.States)
             {
-                stateObjects[name] = new State<InputType>();
+                stateObjects[name] = new State<InputType>(GetErrorHandler());
             }
 
             var result = new StateMachine<InputType>(stateObjects[configuration.StartingState]);
@@ -31,6 +32,11 @@ namespace StateMachines.Factory
             }
 
             return result;
+        }
+
+        private Action<InputType> GetErrorHandler()
+        {
+            return configuration.ErrorHandler ?? (c => throw new InvalidOperationException($"No transition is defined for the given input: {c}"));
         }
     }
 }

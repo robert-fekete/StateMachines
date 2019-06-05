@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using StateMachines.Factory.Configuration.Templates;
 
@@ -8,14 +9,17 @@ namespace StateMachines.Factory.Configuration
     {
         private readonly IDictionary<string, IList<ITransitionTemplate<InputType>>> configuration;
 
-        public Configuration(IDictionary<string, IList<ITransitionTemplate<InputType>>> configuration, string startingState)
+        public Configuration(IDictionary<string, IList<ITransitionTemplate<InputType>>> configuration, string startingState, Action<InputType> errorHandler)
         {
             this.configuration = configuration;
             StartingState = startingState;
+            ErrorHandler = errorHandler;
         }
 
         public IEnumerable<string> States => configuration.Keys;
         public string StartingState { get; }
+
+        public Action<InputType> ErrorHandler { get; }
 
         internal IEnumerable<ITransitionTemplate<InputType>> GetTemplates(string name)
         {
