@@ -17,32 +17,49 @@ namespace StateMachines
             this.stateName = stateName;
         }
 
-        public StateBuilder<InputType> AddPushStateTransition(string nextState, Predicate<InputType> condition,
-            Action<InputType> callback)
+        public StateBuilder<InputType> AddPushStateTransition(string nextState, Predicate<InputType> condition)
         {
-            configBuilder.AddTransition(stateName,
-                                        new StateTransitionTemplate<InputType>(nextState, condition, callback,
-                                                                               ((transitionHandler, state) => transitionHandler.PushState(state))));
+            return AddPushStateTransition(nextState, condition, null);
+        }
+
+        public StateBuilder<InputType> AddPushStateTransition(string nextState, Predicate<InputType> condition,
+        Action<InputType> callback)
+        {
+            configBuilder.AddTransition(stateName, new StateTransitionTemplate<InputType>(nextState,
+                                condition, callback, (transitionHandler, state) => transitionHandler.PushState(state)));
 
             return this;
         }
 
+        public StateBuilder<InputType> AddPopStateTransition(Predicate<InputType> condition)
+        {
+            return AddPopStateTransition(condition, null);
+        }
+
         public StateBuilder<InputType> AddPopStateTransition(Predicate<InputType> condition, Action<InputType> callback)
         {
-            configBuilder.AddTransition(stateName,
-                                        new VoidTransitionTemplate<InputType>(condition, callback, transitionHandler => transitionHandler.PopState()));
+            configBuilder.AddTransition(stateName, new VoidTransitionTemplate<InputType>(condition,
+                                callback, transitionHandler => transitionHandler.PopState()));
 
             return this;
+        }
+
+        public StateBuilder<InputType> AddChangeStateTransition(string nextState, Predicate<InputType> condition)
+        {
+            return AddChangeStateTransition(nextState, condition, null);
         }
 
         public StateBuilder<InputType> AddChangeStateTransition(string nextState, Predicate<InputType> condition,
             Action<InputType> callback)
         {
-            configBuilder.AddTransition(stateName,
-                                        new StateTransitionTemplate<InputType>(nextState, condition, callback,
-                                                                               ((transitionHandler, state) => transitionHandler.ChangeState(state))));
+            configBuilder.AddTransition(stateName, new StateTransitionTemplate<InputType>(nextState, 
+                                condition, callback, (transitionHandler, state) => transitionHandler.ChangeState(state)));
 
             return this;
+        }
+        public StateBuilder<InputType> AddSelfLoopTransition(Predicate<InputType> condition)
+        {
+            return AddSelfLoopTransition(condition, null);
         }
 
         public StateBuilder<InputType> AddSelfLoopTransition(Predicate<InputType> condition, Action<InputType> callback)

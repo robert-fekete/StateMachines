@@ -6,7 +6,7 @@ namespace StateMachines.Factory.Configuration.Templates
     internal class VoidTransitionTemplate<InputType> : ITransitionTemplate<InputType>
     {
         private readonly Predicate<InputType> condition;
-        private readonly Action<InputType> callback;
+        private readonly Action<InputType> callback;    // Can be null
         private readonly Action<ITransitionHandler<InputType>> transition;
 
         public VoidTransitionTemplate(Predicate<InputType> condition, Action<InputType> callback, 

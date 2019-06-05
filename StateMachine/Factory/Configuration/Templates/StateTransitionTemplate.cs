@@ -7,7 +7,7 @@ namespace StateMachines.Factory.Configuration.Templates
     {
         private readonly string nextState;
         private readonly Predicate<InputType> condition;
-        private readonly Action<InputType> callback;
+        private readonly Action<InputType> callback;    // Can be null
         private readonly Action<ITransitionHandler<InputType>, State<InputType>> transition;
 
         public StateTransitionTemplate(string nextState, Predicate<InputType> condition, Action<InputType> callback, 

@@ -4,9 +4,9 @@ namespace StateMachines
 {
     internal class Transition<InputType>
     {
-        public readonly Action<InputType> Callback;
+        public readonly Action<InputType> Callback; // Can be null
         public readonly Action GoNextState;
-
+        
         public Transition(Predicate<InputType> condition, Action<InputType> callback, Action goNextState)
         {
             Callback = callback;
@@ -18,7 +18,7 @@ namespace StateMachines
 
         public void Execute(InputType input)
         {
-            Callback(input);
+            Callback?.Invoke(input);
             GoNextState();
         }
     }
