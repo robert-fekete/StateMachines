@@ -18,7 +18,7 @@ namespace StateMachines.Factory
             var stateObjects = new Dictionary<string, State<InputType>>();
             foreach (var name in configuration.States)
             {
-                stateObjects[name] = new State<InputType>(GetErrorHandler());
+                stateObjects[name] = new State<InputType>(name, GetErrorHandler());
             }
 
             var result = new StateMachine<InputType>(stateObjects[configuration.StartingState]);
